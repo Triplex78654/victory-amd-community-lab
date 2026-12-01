@@ -1,0 +1,25 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  self-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lab self-test (Windows PowerShell 5.1)
+        shell: powershell
+        run: .\tools\Test-Lab.ps1
+      - name: Lab self-test (PowerShell 7)
+        shell: pwsh
+        run: .\tools\Test-Lab.ps1
+      - name: RESULTS.md is up to date
+        shell: powershell
+        run: |
+          .\tools\Compare-Reports.ps1
+          git diff --exit-code -- RESULTS.md

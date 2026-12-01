@@ -1,0 +1,10 @@
+AMD Ryzen 5 7600 6-Core Processor | 12 threads | 32 GB RAM | AMD Radeon RX 7800 XT RDNA3 16 GB
+High quality, 1080p Series S, FSR 3, Locked 30 + Frame Gen
+console=series-s
+VICTORY_CACHE_DIR=C:\Users\alice\AppData\Local\victory\cache
+VICTORY_GAME_DIR=D:\Games\your_game
+VICTORY_LOG_FILE=C:\Users\alice\victory\logs\run.log
+VICTORY_FIDELITYFX_FRAMEGEN=1
+VICTORY_FSR_PC=1
+VICTORY_FRAME_INTERVAL_MS=33.333
+VICTORY_TEXTURE_MAX=1024

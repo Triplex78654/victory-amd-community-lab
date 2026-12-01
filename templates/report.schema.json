@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Triplex78654/victory-amd-community-lab/templates/report.schema.json",
+  "title": "VIctory AMD Community Lab report (victory-amd-lab/1)",
+  "description": "Written by tools/Measure-VictoryRun.ps1. A value that could not be read is null; it is never guessed.",
+  "type": "object",
+  "required": ["schema", "created_utc", "declarative", "certified", "hardware", "victory", "test", "frames", "log", "not_available"],
+  "properties": {
+    "schema": { "const": "victory-amd-lab/1" },
+    "created_utc": { "type": "string", "format": "date-time" },
+    "declarative": { "const": true },
+    "certified": { "const": false },
+    "hardware": {
+      "type": "object",
+      "properties": {
+        "gpu": {
+          "type": ["object", "null"],
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "device_id": { "type": ["string", "null"], "description": "PCI device ID, 4 hex digits" },
+            "architecture": { "enum": ["RDNA1", "RDNA2", "RDNA3", "RDNA4", null] },
+            "family": { "enum": ["RX 5000", "RX 6000", "RX 7000", "RX 9000", "other"] },
+            "vram_mb": { "type": ["integer", "null"] },
+            "driver_adrenalin": { "type": ["string", "null"] },
+            "driver_windows": { "type": ["string", "null"] }
+          }
+        },
+        "cpu": { "type": ["string", "null"] },
+        "cpu_cores": { "type": ["integer", "null"] },
+        "cpu_threads": { "type": ["integer", "null"] },
+        "ram_gb": { "type": ["number", "null"] },
+        "ram_speed_mts": { "type": ["integer", "null"] },
+        "windows": { "type": ["string", "null"] }
+      }
+    },
+    "victory": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": { "type": "string" },
+        "console_profile": { "type": ["string", "null"] },
+        "upscaler": { "type": ["string", "null"] },
+        "frame_generation": { "type": ["string", "null"] },
+        "launcher_summary": { "type": "array", "items": { "type": "string" } },
+        "settings": { "type": ["object", "null"], "additionalProperties": { "type": "string" } },
+        "settings_with_paths_removed": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "scenario": { "type": "string" },
+        "cache_state": { "enum": ["warm", "cold", "unknown"] },
+        "skip_seconds": { "type": "number" },
+        "idle_frames_included": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "description": "From VIctory's frame-times CSV. Frame-generation frames are not included.",
+      "properties": {
+        "frames": { "type": "integer" },
+        "duration_s": { "type": "number" },
+        "avg_fps": { "type": "number" },
+        "min_fps": { "type": "number" },
+        "low_1pct_fps": { "type": "number" },
+        "low_0_1pct_fps": { "type": "number" },
+        "avg_frametime_ms": { "type": "number" },
+        "p50_ms": { "type": "number" },
+        "p95_ms": { "type": "number" },
+        "p99_ms": { "type": "number" },
+        "max_ms": { "type": "number" },
+        "frames_over_50ms": { "type": "integer" },
+        "frames_over_100ms": { "type": "integer" },
+        "frames_over_250ms": { "type": "integer" },
+        "frames_over_2x_median": { "type": "integer" },
+        "stutters_over_100ms_per_min": { "type": "number" }
+      }
+    },
+    "log": { "type": ["object", "null"], "description": "Counters from VIctory's run log; null when no log was given." },
+    "not_available": { "type": "array", "items": { "type": "string" } }
+  }
+}

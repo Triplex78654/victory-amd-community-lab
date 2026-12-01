@@ -1,0 +1,27 @@
+# Reports you have not chosen to share yet
+out/
+
+# Never published: games, dumps, binaries, raw logs, archives
+*.exe
+*.dll
+*.sys
+*.rpf
+*.xvc
+*.xvd
+*.msixvc
+*.pak
+*.iso
+*.bin
+*.img
+*.key
+*.pfx
+*.pem
+*.dmp
+*.log
+!tests/fixtures/*.log
+*.zip
+*.7z
+*.rar
+logs/
+cache/
+release/

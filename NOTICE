@@ -1,0 +1,38 @@
+VIctory AMD Community Lab
+=========================
+
+Licenses
+--------
+- Tools, tests, templates and documentation: MIT License (see LICENSE).
+- Community reports in reports/ (the .json and .md files): Creative Commons
+  Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  Attribution: "VIctory AMD Community Lab contributors".
+
+Relation to other projects
+--------------------------
+This project is independent. It contains no code from VIctory AMD
+(https://github.com/eikkapine/victory-amd, GPL-3.0-or-later); it only reads the
+text files VIctory writes (frame-times CSV, run log, launcher settings).
+It is not affiliated with, endorsed by, or sponsored by the VIctory authors,
+Advanced Micro Devices, Inc., Microsoft Corporation, or any game publisher.
+
+Third-party software
+--------------------
+This repository contains no third-party code or binaries. In particular it does
+not redistribute AMD FidelityFX DLLs or any driver component. Users install
+VIctory, AMD software and optional tools such as PresentMon themselves, under
+their own licenses.
+
+Trademarks
+----------
+AMD, Radeon, Ryzen, RDNA, FidelityFX and FSR are trademarks of Advanced Micro
+Devices, Inc. Windows, DirectX and Xbox are trademarks of Microsoft Corporation.
+Other names may be trademarks of their owners. They are used here only to
+identify hardware and software.
+
+Legal rule
+----------
+Tests use only copies of games that each user obtained legally. This project
+never distributes games, console dumps, executables, keys, firmware or
+copyrighted game files.

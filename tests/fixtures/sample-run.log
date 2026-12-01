@@ -1,0 +1,18 @@
+2026-01-01T10:00:00.000000Z  INFO victory_gpu::host: host D3D12 adapter adapter="AMD Radeon RX 7800 XT" vendor=0x1002 device=0x747e vram_mb=16368
+2026-01-01T10:00:00.100000Z  INFO victory_hle::modules::fidelityfx: FidelityFX: selected PC upscaler folder=C:\Users\alice\Games\victory\fidelityfx version="3.1.5"
+2026-01-01T10:00:00.200000Z  INFO victory_hle::modules::fidelityfx: FidelityFX: frame generation on the title's upscaled frames dll="amd_fidelityfx_framegeneration_dx12.dll" mode="1"
+2026-01-01T10:00:00.300000Z  INFO victory_gpu::residency: auto VRAM policy active tier="16GB" mode="auto" console="Xbox Series S" uma=false dedicated_mb=16368 vram_budget_mb=15450 shared_budget_mb=16000 host_ram_mb=32000 keep_pct=88 room_pct=95
+2026-01-01T10:00:01.000000Z  INFO victory_gpu::pipeline: shader translated stage="vertex" hash=0000000000000001 user_data=0 samplers=0
+2026-01-01T10:00:01.001000Z  INFO victory_gpu::pipeline: shader translated stage="pixel" hash=0000000000000002 user_data=1 samplers=1
+2026-01-01T10:00:01.002000Z  WARN victory_gpu::pipeline: shader does not translate; its pipelines' draws are dropped stage="pixel" hash=0000000000000003 error="unsupported"
+2026-01-01T10:00:01.003000Z  INFO victory_gpu::pipeline::host: host pipeline shaders=[vertex 0000000000000001, pixel 0000000000000002]
+2026-01-01T10:00:01.004000Z  WARN victory_gpu::pipeline::host: host pipeline refused error=E_INVALIDARG shaders=[compute 0000000000000004]
+2026-01-01T10:00:01.005000Z  INFO victory_gpu::pipeline::make: a compute dispatch waited for its host pipeline (VICTORY_COMPUTE_WAIT_MS=0: off) ms=120 made=true shaders=[compute 0000000000000005]
+2026-01-01T10:00:01.006000Z  INFO victory_gpu::pipeline::make: a compute dispatch waited for its host pipeline (VICTORY_COMPUTE_WAIT_MS=0: off) ms=30 made=true shaders=[compute 0000000000000006]
+2026-01-01T10:00:02.000000Z  INFO victory_gpu::host: 30.0 fps, 33.3 ms/frame (1.0 preparing: copies 0.5 ms 0.0 MB, textures 0.1 ms 1.0 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 900 draws/frame, dropped 0 without a host pipeline (0 being made) and 0 indirect
+2026-01-01T10:00:03.000000Z  INFO victory_gpu::host: 28.0 fps, 35.7 ms/frame (2.0 preparing: copies 1.5 ms 0.0 MB, textures 0.1 ms 1.0 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 950 draws/frame, dropped 12 without a host pipeline (1 being made) and 0 indirect
+2026-01-01T10:00:04.000000Z  WARN victory_gpu::host: emergency GPU/commit reclaim finished reason="fresh_list" force_settle=false drained_idle_lists=3 commit_before_mb=2000 commit_after_mb=2600 shared_pct=10
+2026-01-01T10:00:05.000000Z  WARN victory_gpu::host: emergency GPU/commit reclaim finished reason="fresh_list" force_settle=false drained_idle_lists=0 commit_before_mb=2500 commit_after_mb=2400 shared_pct=10
+2026-01-01T10:00:06.000000Z  INFO victory_gpu::host: TEX_HEALTH (totals): flip_ok=10 flip_none_req=0 flip_unmap_req=0 flip_stale=0 neutral=5 null_no_room=7 null_unmapped=0 null_stale=0 refused_no_room=42 ahead_req=0 recheck_chg=0 views=10/16777216
+2026-01-01T10:00:06.100000Z  INFO victory_gpu::host: textures blurry instead of black (VICTORY_PRESSURE_LEVELS=2), since start: 5 made without their largest levels, 0 given them back, 1 asks while still no room
+2026-01-01T10:00:07.000000Z ERROR victory_gpu::host: a sample error line with E_OUTOFMEMORY written to \\fileserver\share\alice\dump.txt by alice@example.com
