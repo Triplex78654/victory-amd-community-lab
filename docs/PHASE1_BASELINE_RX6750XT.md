@@ -38,7 +38,7 @@ Use `tools/Get-AmdHardware.ps1 -Json` from this repository to capture the hardwa
 
 ## Capture modes
 
-Run the helper from the Community Lab folder. It starts the existing engine `scripts/play.ps1` and writes a local transcript under `out/phase1-*.log`. The game executable is never copied or modified.
+Run the helper from the Community Lab folder. It starts the existing engine `scripts/play.ps1` and writes Victory's own log under `out/phase1-*.log`. The game executable is never copied or modified.
 
 ### A. Unprofiled throughput (three runs)
 
@@ -80,7 +80,7 @@ Frame generation stays OFF. If testing it later, make a separate report: generat
 ## What to return for analysis
 
 For each run, provide:
-1. the matching `phase1-*.log` transcript;
+1. the matching `phase1-*.log` Victory log;
 2. the PresentMon/CapFrameX CSV;
 3. output of `tools/Get-AmdHardware.ps1 -Json`;
 4. the exact engine commit SHA;
