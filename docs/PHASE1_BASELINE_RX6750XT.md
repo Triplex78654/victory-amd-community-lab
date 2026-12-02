@@ -49,7 +49,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Start-Phase1Capture.
   -Mode Throughput
 ```
 
-This sets `VICTORY_FRAME_INTERVAL_MS=0` (no Victory frame wait), `VICTORY_TIMER_LOG=1` and `VICTORY_LOG=info`. The source documents zero as no wait. It is the throughput/headroom test, not the normal 30 FPS-capped launcher mode.
+This sets `VICTORY_FRAME_INTERVAL_MS=0` (no Victory frame wait) and `VICTORY_LOG=info`. The deep profiler and timer logger remain OFF for the primary throughput measurement. The source documents zero as no wait. It is the throughput/headroom test, not the normal 30 FPS-capped launcher mode.
 
 ### B. Deep diagnostic capture (one or two runs)
 
@@ -60,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Start-Phase1Capture.
   -Mode Profiled
 ```
 
-This adds `VICTORY_PHASE2_PROFILE=1`. It samples thread CPU, process memory/commit/page faults/I/O, DXGI local/shared VRAM, GPU timestamp work/cadence, phase timers, PSO activity and lock waits. The background OS sampler runs every five seconds. Deep profiling can add overhead; its run is diagnostic, not the primary FPS result.
+This adds `VICTORY_PHASE2_PROFILE=1` and `VICTORY_TIMER_LOG=1`. It samples thread CPU, process memory/commit/page faults/I/O, DXGI local/shared VRAM, GPU timestamp work/cadence, phase timers, PSO activity and lock waits. The background OS sampler runs every five seconds. Deep profiling can add overhead; its run is diagnostic, not the primary FPS result.
 
 ### C. Optional installed-launcher reference
 
