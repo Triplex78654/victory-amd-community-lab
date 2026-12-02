@@ -5,6 +5,8 @@
 
 The goal is results that someone else can repeat. A number without its conditions is not useful.
 
+For the current RX 6750 XT baseline procedure, see [Phase 1 — RX 6750 XT baseline capture](docs/PHASE1_BASELINE_RX6750XT.md). The procedure uses PresentMon/CapFrameX for frame-time capture and Victory's deep profiler for diagnosis.
+
 ## The protocol
 
 1. **Same build.** Note the exact VIctory release tag or commit. Do not compare two different builds as if they were one.
@@ -45,6 +47,7 @@ From the run log (counted lines, not timings):
 
 ## Known limits
 
+- **Current source / CSV compatibility:** the current `victory-amd` `main` source does not appear to write the `VICTORY_FRAME_TIMES_FILE` CSV consumed by `Measure-VictoryRun.ps1`. Until a writer is verified or added, do not assume the CSV exists. Use PresentMon/CapFrameX for actual presented-frame times; the Lab report script cannot consume that CSV directly yet.
 - **Frame generation:** generated frames are not in VIctory's CSV, so displayed FPS with FG is **not measured**. Use [PresentMon](https://github.com/GameTechDev/PresentMon) and report it separately.
 - **GPU busy time and shader compile time** are not in VIctory's info-level log, so they are listed as not available.
 - **"Shaders translated"** counts every translation VIctory logs, including ones served from its disk cache. It is not a cache-miss count.
