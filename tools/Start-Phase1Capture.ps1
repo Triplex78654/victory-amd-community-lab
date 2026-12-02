@@ -34,7 +34,6 @@ $runLog = Join-Path $outDir "phase1-$($Mode.ToLowerInvariant())-$stamp.log"
 
 $more = @{
     VICTORY_LOG = 'info'
-    VICTORY_TIMER_LOG = '1'
     VICTORY_LOG_FILE = $runLog
 }
 switch ($Mode) {
@@ -45,6 +44,7 @@ switch ($Mode) {
     'Profiled' {
         $more.VICTORY_FRAME_INTERVAL_MS = '0'
         $more.VICTORY_PHASE2_PROFILE = '1'
+        $more.VICTORY_TIMER_LOG = '1'
     }
     'Locked30' {
         # Mirrors the installer-generated launcher's 30 FPS interval.
