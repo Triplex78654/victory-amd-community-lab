@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-  Launches a controlled Phase 1 VIctory capture and saves the console transcript locally.
+  Launches a controlled Phase 1 VIctory capture and writes Victory's own log locally.
 .DESCRIPTION
   Uses the existing victory-amd/scripts/play.ps1 launcher. It does not modify the engine,
-  game files, shader caches or persistent settings. The transcript stays in Community Lab/out/.
+  game files, shader caches or persistent settings. The run log stays in Community Lab/out/.
 #>
 [CmdletBinding()]
 param(
@@ -30,11 +30,12 @@ if (-not (Test-Path -LiteralPath $victoryExe -PathType Leaf)) {
 $outDir = Join-Path $labRoot 'out'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$transcript = Join-Path $outDir "phase1-$($Mode.ToLowerInvariant())-$stamp.log"
+$runLog = Join-Path $outDir "phase1-$($Mode.ToLowerInvariant())-$stamp.log"
 
 $more = @{
     VICTORY_LOG = 'info'
     VICTORY_TIMER_LOG = '1'
+    VICTORY_LOG_FILE = $runLog
 }
 switch ($Mode) {
     'Throughput' {
@@ -54,13 +55,12 @@ switch ($Mode) {
 
 Write-Host "Mode: $Mode"
 Write-Host "Build: $Build"
-Write-Host "Transcript: $transcript"
+Write-Host "Victory log: $runLog"
 Write-Host 'Keep this PowerShell window open while the game runs.'
 Write-Host 'Use the same route and settings for every measured run.'
 Write-Host 'Frame-time capture must be done separately with PresentMon or CapFrameX.'
 
 $exitCode = 0
-Start-Transcript -LiteralPath $transcript -Force | Out-Null
 try {
     & $playScript -Exe $gamePath -Build $Build -More $more
     if ($null -ne $LASTEXITCODE) { $exitCode = $LASTEXITCODE }
@@ -70,9 +70,8 @@ catch {
     $exitCode = 1
 }
 finally {
-    Stop-Transcript | Out-Null
 }
 
-Write-Host "Capture transcript saved locally: $transcript"
+Write-Host "Victory log saved locally: $runLog"
 Write-Host "Victory exit code: $exitCode"
 exit $exitCode
