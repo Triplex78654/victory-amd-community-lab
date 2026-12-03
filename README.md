@@ -35,7 +35,7 @@ The current `victory-amd` main source does not write the frame-times CSV expecte
 
 ## Privacy
 
-Reports never contain your Windows user name, computer name, e-mail address or any folder path: path-like settings are dropped and every text is filtered. If anything personal is still found, **nothing is written**. You always see the full report before it is saved, and sharing it is a pull request **you** open. Details: [CONTRIBUTING.md](CONTRIBUTING.md#privacy).
+Reports never contain your Windows user name, computer name, e-mail address or any folder path: path-like settings are dropped and every text is filtered. If anything personal is still found, **nothing is written**. You always see the full report before it is saved, and sharing it is a pull request **you** open. CSV text fields that begin with spreadsheet formula characters are prefixed with an apostrophe. Details: [CONTRIBUTING.md](CONTRIBUTING.md#privacy).
 
 ## Honest numbers
 
