@@ -12,6 +12,24 @@ function Format-LabNumber($Value, [int]$Digits = 1) {
     return ([double]$Value).ToString("F$Digits", $script:Inv)
 }
 
+
+function Protect-LabCsvText([object]$Value) {
+    if ($Value -is [string] -and $Value -match '^\s*[=+\-@]') { return "'$Value" }
+    return $Value
+}
+
+function ConvertTo-LabMarkdownCell([object]$Value) {
+    if ($null -eq $Value -or "$Value" -eq '') { return 'n/a' }
+    $text = [regex]::Replace("$Value", '[\r\n\t]+', ' ')
+    $escaped = '\`*_{}[]<>!|'
+    $builder = New-Object System.Text.StringBuilder
+    foreach ($ch in $text.ToCharArray()) {
+        if ($escaped.IndexOf($ch) -ge 0) { [void]$builder.Append('\') }
+        [void]$builder.Append($ch)
+    }
+    return $builder.ToString()
+}
+
 function Get-LabRounded($Value, [int]$Digits = 2) {
     if ($null -eq $Value) { return $null }
     return [math]::Round([double]$Value, $Digits)
@@ -85,7 +103,7 @@ function Measure-LabFrameTimes {
         frames_over_50ms            = & $over 50
         frames_over_100ms           = $over100
         frames_over_250ms           = & $over 250
-        frames_over_2x_median       = & $over (2 * $median)
+        frames_over_2x_median       = & { param($threshold) @($a | Where-Object { $_ -ge $threshold }).Count } (2 * $median)
         stutters_over_100ms_per_min = Get-LabRounded ($over100 / ($durationS / 60))
     }
 }
@@ -395,7 +413,7 @@ function ConvertTo-LabMarkdown($Report) {
 function ConvertTo-LabCsvRow($Report) {
     $g = $Report.hardware.gpu; $f = $Report.frames; $l = $Report.log
     $get = { param($obj, $k) if ($obj -and $obj.Contains($k)) { $obj[$k] } else { $null } }
-    return [pscustomobject][ordered]@{
+    $row = [ordered]@{
         created_utc            = $Report.created_utc
         gpu                    = & $get $g 'name'
         architecture           = & $get $g 'architecture'
@@ -420,4 +438,6 @@ function ConvertTo-LabCsvRow($Report) {
         emergency_reclaims     = & $get $l 'emergency_memory_reclaims'
         textures_refused       = & $get $l 'textures_refused_no_room'
     }
+    foreach ($key in @($row.Keys)) { $row[$key] = Protect-LabCsvText $row[$key] }
+    return [pscustomobject]$row
 }
