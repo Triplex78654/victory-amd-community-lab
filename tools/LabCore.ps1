@@ -82,6 +82,7 @@ function Measure-LabFrameTimes {
     $avg = $sum / $n
     $median = Get-LabPercentile $a 50
     $over = { param($ms) @($a | Where-Object { $_ -gt $ms }).Count }
+    $atLeast = { param($ms) @($a | Where-Object { $_ -ge $ms }).Count }
     $durationS = $sum / 1000
     $over100 = & $over 100
     return [ordered]@{
@@ -103,7 +104,7 @@ function Measure-LabFrameTimes {
         frames_over_50ms            = & $over 50
         frames_over_100ms           = $over100
         frames_over_250ms           = & $over 250
-        frames_over_2x_median       = & { param($threshold) @($a | Where-Object { $_ -ge $threshold }).Count } (2 * $median)
+        frames_over_2x_median       = & $atLeast (2 * $median)
         stutters_over_100ms_per_min = Get-LabRounded ($over100 / ($durationS / 60))
     }
 }
