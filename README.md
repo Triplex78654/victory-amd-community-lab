@@ -31,7 +31,7 @@ powershell -ExecutionPolicy Bypass -File tools\Test-Lab.ps1        # check the t
 powershell -ExecutionPolicy Bypass -File tools\Get-AmdHardware.ps1 # see what is detected
 ```
 
-Then play a session with VIctory (frame-times file enabled) and turn it into a report: see [INSTALLATION.md](INSTALLATION.md), [TESTING.md](TESTING.md) and [BENCHMARKS.md](BENCHMARKS.md).
+The current `victory-amd` main source does not write the frame-times CSV expected by `Measure-VictoryRun.ps1`. The Phase 1 procedure captures frame times with PresentMon/CapFrameX, but this reporter does not import those formats yet. Use `Get-AmdHardware.ps1` to inspect the PC; do not treat a report from another or assumed CSV as a VIctory benchmark. See [INSTALLATION.md](INSTALLATION.md), [TESTING.md](TESTING.md) and [BENCHMARKS.md](BENCHMARKS.md) for the current limits.
 
 ## Privacy
 
